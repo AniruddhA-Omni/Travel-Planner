@@ -1,0 +1,18 @@
+[project]
+name = "travel-planner"
+version = "2.0.0"
+description = "AI-Powered Travel Planner using CrewAI with hierarchical agent orchestration"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "crewai>=1.7.2",
+    "crewai-tools>=0.1.0",
+    "google-genai>=0.1.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+    "serpapi>=0.1.5",
+    "agno>=0.1.0",
+    "streamlit>=1.52.2",
+    "pip>=25.3",
+    "google-search-results>=2.4.2",
+]
