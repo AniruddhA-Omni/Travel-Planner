@@ -45,12 +45,32 @@ def get_user_inputs():
     source = st.text_input("🛫 Departure City (IATA Code):", "BOM")
     destination = st.text_input("🛬 Destination (IATA Code):", "DEL")
 
-    st.markdown("### 📅 Plan Your Adventure")
-    num_days = st.slider("🕒 Trip Duration (days):", 1, 14, 5)
+    st.markdown("### 📅 Trip Dates")
+    col1, col2 = st.columns(2)
+    with col1:
+        departure_date = st.date_input("🛫 Departure Date")
+    with col2:
+        return_date = st.date_input("🛬 Return Date")
+    
+    num_days = max(1, (return_date - departure_date).days)
+    st.info(f"📅 Trip Duration: {num_days} days")
+
+    st.markdown("### 📝 Plan Your Adventure")
     travel_theme = st.selectbox(
         "🎭 Select Your Travel Theme:",
-        ["💑 Couple Getaway", "👨‍👩‍👧‍👦 Family Vacation", "🏔️ Adventure Trip", "🧳 Solo Exploration"]
+        ["💑 Couple Getaway", "👨‍👩‍👧‍👦 Family Vacation", "👥 Group Trip", "🧳 Solo Exploration"]
     )
+
+    # Determine total persons based on travel theme
+    if "Solo" in travel_theme:
+        total_persons = 1
+        st.info("👤 Total Persons: 1")
+    elif "Couple" in travel_theme:
+        total_persons = 2
+        st.info("👥 Total Persons: 2")
+    else:  # Family or Group Trip
+        total_persons = st.slider("👥 Total Number of Persons:", min_value=2, max_value=20, value=4)
+        st.info(f"👥 Total Persons: {total_persons}")
 
     st.markdown("---")
     st.markdown(
@@ -74,14 +94,12 @@ def get_user_inputs():
         "Relaxing on the beach, exploring historical sites"
     )
 
-    departure_date = st.date_input("Departure Date")
-    return_date = st.date_input("Return Date")
-
     return {
         "source": source,
         "destination": destination,
         "num_days": num_days,
         "travel_theme": travel_theme,
+        "total_persons": total_persons,
         "activity_preferences": activity_preferences,
         "departure_date": departure_date,
         "return_date": return_date,

@@ -34,6 +34,7 @@ def main():
         destination = user_inputs["destination"]
         num_days = user_inputs["num_days"]
         travel_theme = user_inputs["travel_theme"]
+        total_persons = user_inputs["total_persons"]
         activity_preferences = user_inputs["activity_preferences"]
         departure_date = user_inputs["departure_date"]
         return_date = user_inputs["return_date"]
@@ -55,7 +56,7 @@ def main():
         # Research attractions & activities
         with st.spinner("🔍 Researching best attractions & activities..."):
             research_prompt = (
-                f"Research the best attractions and activities in {destination} for a {num_days}-day {travel_theme.lower()} trip. "
+                f"Research the best attractions and activities in {destination} for a {num_days}-day {travel_theme.lower()} trip for {total_persons} person(s). "
                 f"The traveler enjoys: {activity_preferences}. Budget: {budget}. Flight Class: {flight_class}. "
                 f"Hotel Rating: {hotel_rating}. Visa Requirement: {visa_required}. Travel Insurance: {travel_insurance}."
             )
@@ -64,7 +65,7 @@ def main():
         # Search for hotels & restaurants
         with st.spinner("🏨 Searching for hotels & restaurants..."):
             hotel_restaurant_prompt = (
-                f"Find the best hotels and restaurants near popular attractions in {destination} for a {travel_theme.lower()} trip. "
+                f"Find the best hotels and restaurants near popular attractions in {destination} for a {travel_theme.lower()} trip for {total_persons} person(s). "
                 f"Budget: {budget}. Hotel Rating: {hotel_rating}. Preferred activities: {activity_preferences}."
             )
             hotel_restaurant_results = run_agent(hotel_restaurant_finder, hotel_restaurant_prompt, stream=False)
@@ -72,7 +73,7 @@ def main():
         # Create personalized itinerary
         with st.spinner("🗺️ Creating your personalized itinerary..."):
             planning_prompt = (
-                f"Based on the following data, create a {num_days}-day itinerary for a {travel_theme.lower()} trip to {destination}. "
+                f"Based on the following data, create a {num_days}-day itinerary for a {travel_theme.lower()} trip to {destination} for {total_persons} person(s). "
                 f"The traveler enjoys: {activity_preferences}. Budget: {budget}. Flight Class: {flight_class}. Hotel Rating: {hotel_rating}. "
                 f"Visa Requirement: {visa_required}. Travel Insurance: {travel_insurance}. Research: {research_results.content}. "
                 f"Flights: {json.dumps(cheapest_flights)}. Hotels & Restaurants: {hotel_restaurant_results.content}."
