@@ -83,6 +83,7 @@ Next steps & TODOs
 
 Contact / Maintainers
 - Project maintained locally in this workspace (`c:\Users\innov\Desktop\Project\travel_planner`).
+- Uses uv for package management and Agno for agent orchestration.
 
 ---
 
