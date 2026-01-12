@@ -64,14 +64,40 @@ def get_user_inputs():
     # Determine total persons based on travel theme
     if "Solo" in travel_theme:
         total_persons = 1
+        age_group = ["Adult"]
         st.info("👤 Total Persons: 1")
     elif "Couple" in travel_theme:
         total_persons = 2
+        age_group = ["Adults"]
         st.info("👥 Total Persons: 2")
     else:  # Family or Group Trip
-        total_persons = st.slider("👥 Total Number of Persons:", min_value=2, max_value=20, value=4)
+        col1a, col2a = st.columns(2)
+        with col1a:
+            total_persons = st.slider("👥 Total Number of Persons:", min_value=2, max_value=20, value=4)
+        with col2a:
+            age_group = st.multiselect("Age Group", ["Kids", "Adults", "Seniors"])
         st.info(f"👥 Total Persons: {total_persons}")
 
+    col_left, col_right = st.columns(2)
+    with col_left:
+        st.header("Travel Style")
+        pace = st.radio(
+            "**Choose Your Travel Pace:**",
+            [
+                "🌅 Relaxed - Take it slow, sleep in, enjoy leisurely activities",
+                "⚖️ Balanced - Mix of sightseeing and downtime, moderate daily activities",
+                "🏃 Packed - Action-packed days, see and do as much as possible",
+            ],
+            index=1,
+        )
+
+    with col_right:
+        st.header("Dietary Preferences")
+        diet = st.radio(
+            "**Do you have any dietary preferences?**",
+            ["❓ No Preferences", "🥗 Vegetarian", "🍖 Non-Vegetarian", "🥚 Eggitarian"],
+        )
+    
     st.markdown("---")
     st.markdown(
         f"""
@@ -98,11 +124,13 @@ def get_user_inputs():
         "source": source,
         "destination": destination,
         "num_days": num_days,
+        "pace": pace,
         "travel_theme": travel_theme,
         "total_persons": total_persons,
         "activity_preferences": activity_preferences,
         "departure_date": departure_date,
         "return_date": return_date,
+        "age_group": age_group,
     }
 
 
@@ -112,25 +140,42 @@ def get_sidebar_preferences():
     st.sidebar.subheader("Personalize Your Trip")
 
     budget = st.sidebar.radio("💰 Budget Preference:", ["Economy", "Standard", "Luxury"])
+    budget_priority = st.sidebar.multiselect("Budget Priority", ["Stay", "Food", "Experiences", "Shopping"], default=["Stay", "Experiences"])
     flight_class = st.sidebar.radio("✈️ Flight Class:", ["Economy", "Business", "First Class"])
     hotel_rating = st.sidebar.selectbox("🏨 Preferred Hotel Rating:", ["Any", "3⭐", "4⭐", "5⭐"])
 
+    st.sidebar.subheader("Constraints & Preferences")
+    early_morning = st.sidebar.checkbox("Avoid early mornings")
+    hot_midday = st.sidebar.checkbox("Avoid hot middays")
+    avoid_crowds = st.sidebar.checkbox("Avoid crowds")
+    no_long_travel = st.sidebar.checkbox("No long travel days")
+    dietary_restrictions = "None"
+    
     st.sidebar.subheader("🎒 Packing Checklist")
+    packing_checklist = {}
     for item, checked in packing_list.items():
-        st.sidebar.checkbox(item, value=checked)
+        packing_checklist[item] = st.sidebar.checkbox(item, value=checked)
 
     st.sidebar.subheader("🛂 Travel Essentials")
     visa_required = st.sidebar.checkbox("🛃 Check Visa Requirements")
     travel_insurance = st.sidebar.checkbox("🛡️ Get Travel Insurance")
     currency_converter = st.sidebar.checkbox("💱 Currency Exchange Rates")
+    
 
     return {
         "budget": budget,
+        "budget_priority": budget_priority,
         "flight_class": flight_class,
         "hotel_rating": hotel_rating,
+        "early_morning": early_morning,
+        "hot_midday": hot_midday,
+        "avoid_crowds": avoid_crowds,
+        "no_long_travel": no_long_travel,
+        "dietary_restrictions": dietary_restrictions,
         "visa_required": visa_required,
         "travel_insurance": travel_insurance,
         "currency_converter": currency_converter,
+        "packing_checklist": packing_checklist,
     }
 
 
